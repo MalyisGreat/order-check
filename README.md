@@ -2,7 +2,9 @@
 
 One customer is $10 short. Another paid $10.05 too much. A check on the total alone would show a five-cent difference between those two orders.
 
-[Download the Excel sample](https://github.com/MalyisGreat/order-check/raw/refs/heads/main/Order-check.xlsx) or see both sheets below. The example uses fictional orders in USD. It runs in a spreadsheet without macros, plugins or an account.
+[Try the interactive example](https://malyisgreat.github.io/order-check/) or [download the Excel workbook](https://github.com/MalyisGreat/order-check/raw/refs/heads/main/Order-check.xlsx). Both use the same fictional orders in USD. Neither asks for a login or your records.
+
+In the browser, choose **Set aside** and change the second copy of TX-9104 to $68. Both copies are held for review because the amounts disagree. Use **Reset** to return to the original numbers. Trying a change does not edit the download.
 
 ## What needs attention
 
@@ -21,6 +23,8 @@ Download a copy and change the $79 payment in Payments D18 to $89. BK-404 should
 The yellow cells are the inputs. The sample covers exactly 12 orders and 17 payment rows. Use text IDs made from letters, numbers and hyphens. The match ignores case and trims spaces. Sales and expected refunds are positive on Review. Refunds are negative on Payments. Use one currency and amounts with at most two decimal places.
 
 For a separate check, run `python check_sample.py` with Python 3.10 or newer beside the original workbook. It reads the saved example values and adds the amounts independently. It doesn't edit the file or connect to anything.
+
+To run the interactive example offline, keep `index.html`, `paper.css`, `example.js` and the workbook in the same folder. Open `index.html` in your browser. Run `node check_example.cjs` with Node.js 18 or newer to check all 16 combinations of the four changes. The browser can simulate adding an eighteenth payment. The workbook has 17 payment rows.
 
 ## Need a version for your exports?
 

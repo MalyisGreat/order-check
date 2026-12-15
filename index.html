@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Follow twelve fictional store orders through a payment export. Try a split payment, a refund and a duplicate. Open the same numbers in an editable Excel workbook.">
+  <title>Order Check · Matching orders to payments</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='6' fill='%230e3f38'/%3E%3Cpath d='m8 18 7 7 13-15' stroke='%23e7ff96' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="paper.css">
+  <script defer src="example.js"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <a class="wordmark" href="./index.html" aria-label="Order Check home">
+      <svg width="35" height="36" viewBox="0 0 35 36" role="presentation" aria-hidden="true"><path d="M1 3h26v31l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3L1 34z" fill="currentColor"/><path d="M6 10h13M6 15h8" stroke="#faf9f3" stroke-width="2"/><path d="m13 21 5 5L33 9" fill="none" stroke="#c04a22" stroke-width="4"/></svg>
+      Order Check
+    </a>
+    <div class="nav"><a class="how" href="#guide">How it works</a>
+      <a class="download" href="Order-check.xlsx" download="Order-check.xlsx"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Excel sample</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>Fictional store <span class="mid">/</span> <span id="volume">12 orders · 17 payment rows</span></p>
+        <h1>Why don’t the totals match?</h1>
+        <p class="dek">Pick a row to trace the money. Try a change and watch the difference update.</p>
+      </div>
+      <button id="reset" type="button" disabled><svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 2v5h5M3 7a6.3 6.3 0 1 1 1 6"/></svg>Reset<span class="ex"> example</span></button>
+    </div>
+    <section class="totals" aria-label="Reconciliation in US dollars">
+      <dl>
+        <div><dt>Amount due</dt><dd id="due">$964.95</dd></div>
+        <div><dt>Applied</dt><dd id="applied">$933.00</dd></div>
+        <div class="gap"><dt id="gapLabel">Short by</dt><dd id="gap">$31.95</dd></div>
+      </dl>
+      <details id="math">
+        <summary>Trace the total <span aria-hidden="true">+</span></summary>
+        <div id="breakdown"></div>
+      </details>
+    </section>
+    <noscript><p>Enable JavaScript to try the changes. The Excel workbook above also works offline.</p></noscript>
+    <div class="desk">
+      <section class="register" aria-label="Records">
+        <div class="views" role="group" aria-label="Choose a list">
+          <button type="button" data-view="issues" aria-pressed="true">Review <span id="nIssues">3</span></button>
+          <button type="button" data-view="orders" aria-pressed="false">All orders <span>12</span></button>
+          <button type="button" data-view="held" aria-pressed="false">Set aside <span id="nHeld">2</span></button>
+        </div>
+        <div id="rows"></div>
+        <div class="note" id="hint"></div>
+      </section>
+      <aside id="slip" tabindex="-1" aria-label="Selected record"></aside>
+    </div>
+    <div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+    <section id="guide" class="guide">
+      <h2>How it works</h2>
+      <div class="explain">
+        <section><h3>01 &nbsp; Start with the order</h3><p>Subtract expected refunds from sales. Each order has one ID. Remove spaces at both ends and ignore letter case for this example.</p></section>
+        <section><h3>02 &nbsp; Check each payment ID</h3><p>Count the first copy once. If the amount or order differs, hold every copy for review. Set aside payments with no matching order.</p></section>
+        <section><h3>03 &nbsp; Compare by order</h3><p>Add the remaining payments and subtract refunds. A short payment and an overpayment can nearly cancel out in the total.</p></section>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span>Fictional figures in USD. Changes stay in this tab.</span><a href="https://github.com/MalyisGreat/order-check">Workbook notes &amp; source ↗</a></footer>
+</body>
+</html>

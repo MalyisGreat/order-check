@@ -28,6 +28,10 @@ Download a copy and change the $79 payment in Payments D18 to $89. BK-404 should
 
 The yellow cells are the inputs. The sample covers exactly 12 orders and 17 payment rows. Use text IDs made from letters, numbers and hyphens. The match ignores case and trims spaces. Sales and expected refunds are positive on Review. Refunds are negative on Payments. Use one currency and amounts with at most two decimal places.
 
+**Leading zeros matter.** If you downloaded an earlier copy, download it again before using your own IDs. The original formulas could treat `00412` and `412` as the same ID even when both cells held text. The corrected workbook compares the cleaned text directly. Import IDs as text from the start. If Excel has already dropped digits, go back to the original export.
+
+To check this yourself, use a fresh copy. Set Review B13 and Payments C13 to `00412`. Set Review B14 and Payments C14 and C15 to `412`. Both orders should still say **Matched**, with $84.50 applied to the first and $98.00 to the second.
+
 For a separate check, run `python check_sample.py` with Python 3.10 or newer beside the original workbook. It reads the saved example values and adds the amounts independently. It doesn't edit the file or connect to anything.
 
 To run the interactive example offline, keep `index.html`, `paper.css`, `example.js` and the workbook in the same folder. Open `index.html` in your browser. Run `node check_example.cjs` with Node.js 18 or newer to check all 16 combinations of the four changes. The browser can simulate adding an eighteenth payment. The workbook has 17 payment rows.

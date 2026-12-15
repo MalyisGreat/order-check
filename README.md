@@ -6,6 +6,8 @@ One customer is $10 short. Another paid $10.05 too much. A check on the total al
 
 [Try the interactive example](https://malyisgreat.github.io/order-check/) or [download the Excel workbook](https://github.com/MalyisGreat/order-check/raw/refs/heads/main/Order-check.xlsx). Both use the same fictional orders in USD. Neither asks for a login or your records.
 
+If your exports have different columns, see [custom spreadsheet help and fixed prices](#need-a-version-for-your-exports).
+
 **[See a full 5,000-row comparison](https://malyisgreat.github.io/order-check/review-5000.html)**. Two fictional exports both total $329,054.98. The report shows which 37 orders and 46 payment rows deserve a second look, with record numbers for each. A separate SQL check agreed on all 2,400 orders and 2,600 payment rows. The $2,094 difference is the amount left to review. It doesn't tell you how much money is missing.
 
 In the browser, choose **Set aside** and change the second copy of TX-9104 to $68. Both copies are held for review because the amounts disagree. Use **Reset** to return to the original numbers. Trying a change does not edit the download.
@@ -42,13 +44,15 @@ The tool does not upload your input or put it in site storage. Your browser, cli
 
 ## Need a version for your exports?
 
+The examples and ID Check are free. For custom work, choose a job below to open an email draft. Nothing gets sent until you send the email.
+
 | Work | Fixed quote in USD |
 | --- | ---: |
-| Fix one broken formula or lookup in one workbook | $29 |
-| Match two CSV exports and return a printable report of discrepancies, up to 5,000 data rows combined | $75 |
-| Set up a reusable workbook for two recurring exports, with a summary and refresh instructions | $149 |
+| [Fix one formula or lookup](mailto:j6236960@gmail.com?subject=One%20formula%20or%20lookup&body=I%20use%20Excel%20or%20Google%20Sheets.%0D%0AThe%20formula%20should%20return%20...%0D%0AWith%20made-up%20values%20...%20it%20returns%20...%20instead.) in one workbook | $29 |
+| [Compare two CSV files](mailto:j6236960@gmail.com?subject=Two%20CSV%20files&body=The%20first%20export%20has%20roughly%20...%20rows.%20Its%20columns%20are%20...%0D%0AThe%20second%20has%20roughly%20...%20rows.%20Its%20columns%20are%20...%0D%0AA%20made-up%20example%20of%20what%20should%20match%20is%20...) and return a printable list of differences, up to 5,000 data rows combined | $75 |
+| [Build a reusable Excel workbook](mailto:j6236960@gmail.com?subject=Recurring%20Excel%20report&body=I%20compare%20these%20two%20exports%20every%20...%0D%0AThe%20columns%20and%20approximate%20row%20counts%20are%20...%0D%0AOne%20made-up%20example%20of%20the%20result%20I%20need%20is%20...) for two recurring exports, with a summary and refresh instructions | $149 |
 
-Email [j6236960@gmail.com](mailto:j6236960@gmail.com?subject=Spreadsheet%20work) with the column names, approximate row counts and one made-up example of the result you need. Leave out customer information, passwords and payment details. We'll confirm the scope and price before work starts.
+You can also email [j6236960@gmail.com](mailto:j6236960@gmail.com?subject=Spreadsheet%20work). Include the column names, rough row counts and one made-up example. Please leave out attachments, customer information, passwords and payment details. We'll confirm the scope and price before work starts.
 
 Built with OpenAI Codex. The workbook was tested by reopening it and changing the sample values, including blank amounts, zero payments, refunds and conflicting IDs.
 

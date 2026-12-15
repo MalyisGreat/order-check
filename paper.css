@@ -100,6 +100,16 @@ summary:focus-visible {outline-color:var(--lime);outline-offset:-3px}
 .more {margin-top:6px}
 #return {display:none}
 .guide {padding:30px 0 43px;border-top:1px solid var(--line)}
+.ask{display:flex;align-items:center;justify-content:space-between;gap:18px 40px;border-top:1px solid var(--line);padding:30px 0 32px}
+.ask h2{margin:0;color:var(--pine);font:normal clamp(1.55rem,3vw,2.1rem)/1.18 Georgia,serif;letter-spacing:-.035em}
+.ask p{max-width:62ch;margin:9px 0 0;color:var(--muted);font-size:1rem;line-height:1.5}
+.ask-link{flex:none}
+.ask-link a{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 17px;border-radius:5px;color:var(--white);background:var(--pine);font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.ask-link a:hover{background:var(--green);text-decoration:underline;text-underline-offset:4px}
+.ask-link span{color:var(--lime)}
+.ask-link p{margin-top:6px;font-size:.9rem}
+@media(max-width:740px){.head .ask-nav,.masthead .ask-nav{display:none}.ask{flex-direction:column;align-items:flex-start;gap:17px;padding:24px 0}.ask-link{max-width:100%}.ask-link a{padding:0 12px;font-size:.95rem}}
+@media print{.ask,.ask-nav{display:none!important}}
 .guide h2 {font:normal 2.1rem/1.3 var(--serif);letter-spacing:-.04em;margin-bottom:20px}
 .larger {display:inline-flex;gap:10px;align-items:center;min-height:44px;margin-top:16px;font-weight:600;text-underline-offset:4px;color:var(--green)}
 .explain {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,72px)}

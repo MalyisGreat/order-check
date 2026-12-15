@@ -4,6 +4,8 @@ One customer is $10 short. Another paid $10.05 too much. A check on the total al
 
 [Try the interactive example](https://malyisgreat.github.io/order-check/) or [download the Excel workbook](https://github.com/MalyisGreat/order-check/raw/refs/heads/main/Order-check.xlsx). Both use the same fictional orders in USD. Neither asks for a login or your records.
 
+**[See a full 5,000-row comparison](https://malyisgreat.github.io/order-check/review-5000.html)**. Two fictional exports both total $329,054.98. The report shows which 37 orders and 46 payment rows deserve a second look, with record numbers for each. A separate SQL check agreed on all 2,400 orders and 2,600 payment rows. The $2,094 difference is the amount left to review. It doesn't tell you how much money is missing.
+
 In the browser, choose **Set aside** and change the second copy of TX-9104 to $68. Both copies are held for review because the amounts disagree. Use **Reset** to return to the original numbers. Trying a change does not edit the download.
 
 ## What needs attention
@@ -31,7 +33,7 @@ To run the interactive example offline, keep `index.html`, `paper.css`, `example
 | Work | Fixed quote in USD |
 | --- | ---: |
 | Fix one broken formula or lookup in one workbook | $29 |
-| Match two CSV exports and return a list of discrepancies, up to 5,000 rows combined | $75 |
+| Match two CSV exports and return a printable report of discrepancies, up to 5,000 data rows combined | $75 |
 | Set up a reusable workbook for two recurring exports, with a summary and refresh instructions | $149 |
 
 Email [j6236960@gmail.com](mailto:j6236960@gmail.com?subject=Spreadsheet%20work) with the column names, approximate row counts and one made-up example of the result you need. Leave out customer information, passwords and payment details. We'll confirm the scope and price before work starts.

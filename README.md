@@ -1,0 +1,36 @@
+# Why the order total doesn't match the payment export
+
+One customer is $10 short. Another paid $10.05 too much. A check on the total alone would show a five-cent difference between those two orders.
+
+[Download the Excel sample](https://github.com/MalyisGreat/order-check/raw/refs/heads/main/Order-check.xlsx) or see both sheets below. The example uses fictional orders in USD. It runs in a spreadsheet without macros, plugins or an account.
+
+## What needs attention
+
+![Excel sheet showing a short payment, an overpayment and a missing payment](Review.png)
+
+The example has twelve orders. Nine match. BK-404 is $10 short, BK-405 is $10.05 over and BK-407 has no payment on file. Together they leave a $31.95 shortfall. BK-406 was refunded in full. BK-408 was paid in two installments. Both match.
+
+![Payments sheet showing an extra copy of TX-9104 and an unmatched payment](Payments.png)
+
+The payment export totals $1,036.50. It includes a repeated $64.50 payment and a $39 payment with no matching order. Excluding those two leaves $933 against $964.95 due. Each row stays visible.
+
+## Try it
+
+Download a copy and change the $79 payment in Payments D18 to $89. BK-404 should switch to Matched. Undo the change, then set Payments D17 to $68. The two rows with the same payment ID now disagree, so both should go on hold.
+
+The yellow cells are the inputs. The sample covers exactly 12 orders and 17 payment rows. Use text IDs made from letters, numbers and hyphens. The match ignores case and trims spaces. Sales and expected refunds are positive on Review. Refunds are negative on Payments. Use one currency and amounts with at most two decimal places.
+
+For a separate check, run `python check_sample.py` with Python 3.10 or newer beside the original workbook. It reads the saved example values and adds the amounts independently. It doesn't edit the file or connect to anything.
+
+## Need a version for your exports?
+
+| Work | Fixed quote in USD |
+| --- | ---: |
+| Fix one broken formula or lookup in one workbook | $29 |
+| Match two CSV exports and return a list of discrepancies, up to 5,000 rows combined | $75 |
+| Set up a reusable workbook for two recurring exports, with a summary and refresh instructions | $149 |
+
+Email [j6236960@gmail.com](mailto:j6236960@gmail.com?subject=Spreadsheet%20work) with the column names, approximate row counts and one made-up example of the result you need. Leave out customer information, passwords and payment details. We'll confirm the scope and price before work starts.
+
+Built with OpenAI Codex. The workbook was tested by reopening it and changing the sample values, including blank amounts, zero payments, refunds and conflicting IDs.
+

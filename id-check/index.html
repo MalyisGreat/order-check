@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Compare two ID columns for free. Find duplicates, missing rows and accidental matches before you merge spreadsheets. No login. Runs entirely in your browser.">
+  <title>ID Check · Compare two columns before a spreadsheet merge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='2' width='32' height='32' rx='6' fill='%230e3f38'/%3E%3Cpath d='m8 18 7 7 13-15' stroke='%23e7ff96' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="id.css">
+  <script defer src="match.js"></script>
+  <script defer src="view.js"></script>
+</head>
+<body>
+  <header class="shell head">
+    <a class="brand" href="../index.html"><svg width="30" height="32" viewBox="0 0 35 36" aria-hidden="true"><path d="M1 3h26v31l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3L1 34z" fill="currentColor"/><path d="M6 10h13M6 15h8" stroke="#faf9f3" stroke-width="2"/><path d="m13 21 5 5L33 9" fill="none" stroke="#b64019" stroke-width="4"/></svg>Order Check</a>
+    <a href="#explanation" class="how">How it works <span aria-hidden="true">↓</span></a>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="heading">
+      <div>
+        <div class="eyebrow"><b>ID Check</b> &nbsp;/&nbsp; Spreadsheet tools</div>
+        <h1 id="heading">Will this merge double-count?</h1>
+        <p>Compare two columns before you join them. Spot repeated IDs and missing rows.</p>
+      </div>
+      <div class="seal"><svg aria-hidden="true" width="18" height="21" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg><span>Stays in this tab<br><small>No upload or login</small></span></div>
+    </section>
+    <noscript>Enable JavaScript to compare the columns locally. No data is uploaded.</noscript>
+    <div class="bench" hidden id="bench">
+      <div class="input">
+        <div class="row toolbar">
+          <h2 id="mode">Example IDs</h2>
+          <div class="row actions"><button id="restore" type="button">Use example</button><button id="clear" type="button">Clear both</button></div>
+        </div>
+        <p id="pasteHelp">Paste one ID per line, without a header. The first paste replaces the example.</p>
+        <div class="fields">
+          <div class="field">
+            <label for="colA"><span>Column A</span><span class="count" id="countA"></span></label>
+            <textarea id="colA" rows="6" wrap="off" aria-describedby="pasteHelp countA" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no" data-gramm="false" placeholder="Paste the first list"></textarea>
+          </div>
+          <div class="field">
+            <label for="colB"><span>Column B</span><span class="count" id="countB"></span></label>
+            <textarea id="colB" rows="6" wrap="off" aria-describedby="pasteHelp countB" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" translate="no" data-gramm="false" placeholder="Paste the second list"></textarea>
+          </div>
+        </div>
+        <a id="mini" href="#summary" hidden></a>
+        <fieldset>
+          <legend>Preview changes to matching</legend>
+          <div class="options">
+            <label><input type="checkbox" id="trim">Trim outer spaces</label>
+            <label><input type="checkbox" id="fold">Ignore A–Z case</label>
+            <label><input type="checkbox" id="zero">Drop leading zeros</label>
+          </div>
+        </fieldset>
+        <p class="fine" id="modeHint">IDs must match exactly. Changes here leave your input untouched.</p>
+      </div>
+      <aside id="summary" aria-label="Merge preview" tabindex="-1">
+        <div class="row summary-head"><span class="eyebrow">Inner join</span><span id="rules">Exact text</span></div>
+        <div id="ready">
+          <div class="headline"><strong id="total">8</strong> <span id="unit">output rows</span></div>
+          <p id="warning"></p>
+          <div class="score" aria-label="Counts by column">
+            <span></span><strong>A</strong><strong>B</strong>
+            <span>Input rows</span><b id="inA"></b><b id="inB"></b>
+            <span>Left out</span><b id="outA"></b><b id="outB"></b>
+            <span>Extra copies</span><b id="extraA"></b><b id="extraB"></b>
+          </div>
+          <a class="review" href="#findings" id="jump">See the matches <span aria-hidden="true">↓</span></a>
+        </div>
+        <div id="empty" hidden><h2 id="prompt"></h2><p id="error"></p></div>
+      </aside>
+    </div>
+    <div id="announce" class="sr" role="status" aria-atomic="true"></div>
+    <section id="findings" hidden aria-labelledby="rTitle">
+      <div class="row resultsTitle">
+        <h2 id="rTitle">Where the rows go</h2>
+        <button type="button" id="save" aria-label="Download CSV line report" aria-describedby="downloadHelp"><svg width="16" height="17" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1v10m-4-4 4 4 4-4M2 12v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Line report <span>CSV</span></button>
+      </div>
+      <p class="fine" id="downloadHelp">The report includes line numbers and counts. It leaves out the ID text.</p>
+      <p id="changeNotice" hidden></p>
+      <div class="filters" role="group" aria-label="Filter matches">
+        <button type="button" data-group="all" aria-pressed="true">All <span></span></button>
+        <button type="button" data-group="repeat" aria-pressed="false">Extra copies <span></span></button>
+        <button type="button" data-group="missing" aria-pressed="false">One side only <span></span></button>
+        <button type="button" data-group="mixed" aria-pressed="false">Combined IDs <span></span></button>
+      </div>
+      <div class="resultGrid">
+        <div class="cols grid" aria-hidden="true"><span>Matched by</span><span>A rows</span><span>B rows</span><span>Output</span><span>Result</span></div>
+        <div id="groups"></div>
+      </div>
+      <div class="row pager">
+        <span id="range"></span>
+        <div class="row"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button></div>
+      </div>
+    </section>
+    <section id="explanation">
+      <h2>How it works</h2>
+      <div class="guide">
+        <div>
+          <h3>Two times three makes six</h3>
+          <svg viewBox="0 0 300 100" width="300" height="100" role="img" aria-label="Two matching A rows attached to three B rows produce six pairs">
+            <g stroke="#b94821" stroke-width="1.6" fill="none"><path d="M55 27 244 13M55 27 244 50M55 27 244 87M55 73 244 13M55 73 244 50M55 73 244 87"/></g>
+            <g fill="#154a40"><circle cx="55" cy="27" r="6"/><circle cx="55" cy="73" r="6"/><circle cx="244" cy="13" r="6"/><circle cx="244" cy="50" r="6"/><circle cx="244" cy="87" r="6"/></g>
+            <g fill="#103f37" font-size="15" font-family="monospace"><text x="15" y="32">A2</text><text x="15" y="78">A3</text><text x="263" y="18">B2</text><text x="263" y="55">B3</text><text x="263" y="92">B4</text></g>
+          </svg>
+          <p>An inner join keeps every matching pair. In the example, AO-622 appears twice in A and three times in B. Adding up a column after that merge can count the same amount several times.</p>
+        </div>
+        <div>
+          <h3>Check what got left out</h3>
+          <p>Each input row with no match drops out. Each input row with three matches adds two extra copies. Those changes can cancel each other out in the row count.</p>
+          <p>This is an exact text comparison by default. It models an inner join that keeps every match. A lookup that returns just the first match works differently.</p>
+        </div>
+        <div>
+          <h3>Keep the original IDs</h3>
+          <p>Try removing spaces at the ends, ignoring case for A–Z or dropping leading zeros on digit-only IDs. Check combined IDs carefully. Two different accounts might use 00418 and 418.</p>
+          <p>Paste plain text, one ID per line. Blank lines are skipped. Line numbers start at 1 and include skipped lines. Each column can have up to 25,000 lines and 1 million characters, with 512 per ID.</p>
+        </div>
+      </div>
+    </section>
+    <section class="privacy">
+      <h3>About your data</h3>
+      <p>The page compares the text locally. It doesn’t upload it, keep a copy in site storage or run analytics. Your browser, clipboard and extensions may retain text. Use made-up IDs for sensitive records. A saved CSV contains counts, matching rules and line positions. It can still reveal which lines belong together.</p>
+    </section>
+  </main>
+  <footer class="shell"><a href="../index.html">Try matching orders to payments <span aria-hidden="true">→</span></a><a href="https://github.com/MalyisGreat/order-check">Source &amp; workbook notes ↗</a></footer>
+</body>
+</html>
